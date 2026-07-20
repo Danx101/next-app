@@ -56,7 +56,7 @@ export async function createInvoice(prevState: State, formData: FormData) {
   }
 
   revalidatePath("/dashboard/invoices");
-  redirect("/dashboard/invoices");
+  redirect("/dashboard/invoices?invoice_event=created");
 }
 
 const UpdateInvoice = FormSchema.omit({ id: true, date: true });
@@ -89,7 +89,7 @@ export async function updateInvoice(id: string, prevState: State, formData: Form
   }
 
   revalidatePath("/dashboard/invoices");
-  redirect("/dashboard/invoices");
+  redirect(`/dashboard/invoices?invoice_event=updated&invoice_id=${id}`);
 }
 
 export async function deleteInvoice(id: string) {
